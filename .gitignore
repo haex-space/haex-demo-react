@@ -23,5 +23,5 @@ yarn-debug.log*
 yarn-error.log*
 
 # HaexHub Extension
-./haextension/private.key
+haextension/private.key
 *.haextension

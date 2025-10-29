@@ -4,7 +4,7 @@
   "author": "Your Name",
   "description": "HaexHub SDK Demo for React",
   "entry": "index.html",
-  "icon": "icon.png",
+  "icon": "icon.svg",
   "public_key": "7382cb8497810d57655ddef976ebf795c20b360cb5a169ee21afec69d8f23187",
   "signature": "",
   "permissions": {

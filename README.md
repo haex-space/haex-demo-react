@@ -1,46 +1,79 @@
-# Getting Started with Create React App
+# HaexHub SDK Demo (React)
 
-This project was bootstrapped with [Create React App](https://github.com/facebook/create-react-app).
+This is a demo application showcasing the HaexHub SDK integration with React and TypeScript.
 
-## Available Scripts
+## Features
 
-In the project directory, you can run:
+- Database operations (CREATE TABLE, INSERT, SELECT)
+- Table name prefixing using `getTableName()`
+- High-level SDK API (`client.query()`, `client.execute()`)
+- React hooks for reactive state management
+- TypeScript with functional components
 
-### `npm start`
+## Setup
 
-Runs the app in the development mode.\
-Open [http://localhost:3000](http://localhost:3000) to view it in the browser.
+Install dependencies:
 
-The page will reload if you make edits.\
-You will also see any lint errors in the console.
+```bash
+npm install
+```
 
-### `npm test`
+## Development
 
-Launches the test runner in the interactive watch mode.\
-See the section about [running tests](https://facebook.github.io/create-react-app/docs/running-tests) for more information.
+### Option 1: Test as HaexHub Extension (Recommended)
 
-### `npm run build`
+This is the proper way to test the extension with full HaexHub integration:
 
-Builds the app for production to the `build` folder.\
-It correctly bundles React in production mode and optimizes the build for the best performance.
+1. Start the dev server:
+   ```bash
+   npm run ext:dev
+   ```
 
-The build is minified and the filenames include the hashes.\
-Your app is ready to be deployed!
+2. Open HaexHub and load the dev extension:
+   - Click on "Extensions" or "Add Extension"
+   - Select "Load Dev Extension"
+   - Choose this project directory
 
-See the section about [deployment](https://facebook.github.io/create-react-app/docs/deployment) for more information.
+The extension will now run inside HaexHub with full access to the SDK APIs.
 
-### `npm run eject`
+### Option 2: Standalone Development
 
-**Note: this is a one-way operation. Once you `eject`, you can’t go back!**
+For UI development without HaexHub:
 
-If you aren’t satisfied with the build tool and configuration choices, you can `eject` at any time. This command will remove the single build dependency from your project.
+```bash
+npm start
+```
 
-Instead, it will copy all the configuration files and the transitive dependencies (webpack, Babel, ESLint, etc) right into your project so you have full control over them. All of the commands except `eject` will still work, but they will point to the copied scripts so you can tweak them. At this point you’re on your own.
+**Note:** Database operations will not work in standalone mode as they require HaexHub's runtime environment.
 
-You don’t have to ever use `eject`. The curated feature set is suitable for small and middle deployments, and you shouldn’t feel obligated to use this feature. However we understand that this tool wouldn’t be useful if you couldn’t customize it when you are ready for it.
+## Build & Package
+
+Build and sign the extension for production:
+
+```bash
+npm run ext:build
+```
+
+This creates a signed `.haextension` file that can be installed in HaexHub.
+
+## Project Structure
+
+```
+haex-demo-react/
+├── src/
+│   ├── App.tsx                # Main demo component
+│   ├── App.css                # Styles
+│   └── index.tsx              # Entry point
+├── haextension/
+│   ├── manifest.json          # Extension metadata
+│   ├── public.key             # Public signing key
+│   ├── private.key            # Private signing key (not in git)
+│   └── icon.svg               # Extension icon
+├── haextension.config.json    # Extension dev configuration
+└── package.json
+```
 
 ## Learn More
 
-You can learn more in the [Create React App documentation](https://facebook.github.io/create-react-app/docs/getting-started).
-
-To learn React, check out the [React documentation](https://reactjs.org/).
+- [HaexHub SDK Documentation](https://github.com/haexhub/sdk)
+- [React Documentation](https://react.dev)

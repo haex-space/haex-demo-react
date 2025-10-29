@@ -1,5 +1,6 @@
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 import { useHaexHub } from '@haexhub/sdk/react';
+import type { ApplicationContext } from '@haexhub/sdk';
 import manifestJson from './manifest.json';
 import './App.css';
 
@@ -17,7 +18,19 @@ function App() {
   const [isError, setIsError] = useState(false);
 
   // Initialize HaexHub with manifest
-  const { client, getTableName } = useHaexHub({ manifest });
+  // The context is automatically reactive and updates when the user changes theme/locale
+  const { client, getTableName, context } = useHaexHub({ manifest });
+
+  // React to context changes
+  useEffect(() => {
+    if (context) {
+      console.log('[haex-demo-react] Context changed:', context);
+
+      // Here you would typically update your app's theme and locale
+      // Example: document.documentElement.classList.toggle('dark', context.theme === 'dark')
+      // Example: i18n.changeLanguage(context.locale || 'en')
+    }
+  }, [context]);
 
   const createTable = async () => {
     try {
@@ -153,6 +166,25 @@ function App() {
           <div className="card">
             <h2>Test Data ({testData.length} records)</h2>
             <pre>{JSON.stringify(testData, null, 2)}</pre>
+          </div>
+        )}
+
+        {context && (
+          <div className="card">
+            <h2>Application Context</h2>
+            <div style={{ display: 'flex', flexDirection: 'column', gap: '0.75rem' }}>
+              <div>
+                <span style={{ fontSize: '0.875rem', fontWeight: 500 }}>Theme:</span>
+                <code style={{ marginLeft: '0.5rem' }}>{context.theme}</code>
+              </div>
+              <div>
+                <span style={{ fontSize: '0.875rem', fontWeight: 500 }}>Locale:</span>
+                <code style={{ marginLeft: '0.5rem' }}>{context.locale}</code>
+              </div>
+              <div style={{ fontSize: '0.75rem', color: '#6b7280', marginTop: '0.5rem' }}>
+                The extension automatically updates when the user changes theme or language in HaexHub.
+              </div>
+            </div>
           </div>
         )}
       </div>

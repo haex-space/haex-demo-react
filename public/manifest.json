@@ -1,7 +1,0 @@
-{
-  "name": "haex-demo-react",
-  "version": "1.0.0",
-  "description": "HaexHub SDK Demo for React",
-  "icon": "icon.svg",
-  "public_key": "demo_public_key_react_12345"
-}

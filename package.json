@@ -22,7 +22,9 @@
     "start": "react-scripts start",
     "build": "react-scripts build",
     "test": "react-scripts test",
-    "eject": "react-scripts eject"
+    "eject": "react-scripts eject",
+    "ext:dev": "haexhub dev",
+    "ext:build": "react-scripts build && haexhub sign dist -k ./haextension/private.key"
   },
   "eslintConfig": {
     "extends": [

@@ -1,6 +1,14 @@
 import { useState } from 'react';
 import { useHaexHub } from '@haexhub/sdk/react';
+import manifestJson from './manifest.json';
 import './App.css';
+
+// Create manifest object with required fields
+const manifest = {
+  name: manifestJson.name,
+  version: manifestJson.version,
+  public_key: manifestJson.public_key,
+};
 
 function App() {
   const [status, setStatus] = useState('');
@@ -8,8 +16,8 @@ function App() {
   const [testData, setTestData] = useState<Array<Record<string, unknown>>>([]);
   const [isError, setIsError] = useState(false);
 
-  // Initialize HaexHub
-  const { client, getTableName } = useHaexHub();
+  // Initialize HaexHub with manifest
+  const { client, getTableName } = useHaexHub({ manifest });
 
   const createTable = async () => {
     try {

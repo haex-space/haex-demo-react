@@ -1,6 +1,6 @@
 import { useState, useEffect } from 'react';
-import { useHaexHub } from '@haexhub/sdk/react';
-import type { ApplicationContext } from '@haexhub/sdk';
+import { useHaexHub } from '@haex-space/sdk/react';
+import type { ApplicationContext } from '@haex-space/sdk';
 import manifestJson from './manifest.json';
 import './App.css';
 
@@ -19,7 +19,29 @@ function App() {
 
   // Initialize HaexHub with manifest
   // The context is automatically reactive and updates when the user changes theme/locale
-  const { client, getTableName, context } = useHaexHub({ manifest });
+  const { client, getTableName, context, isSetupComplete } = useHaexHub({ manifest });
+
+  // Register setup hook to initialize database
+  useEffect(() => {
+    if (!client) return;
+
+    // Register setup function (runs once after SDK initialization)
+    client.onSetup(async () => {
+      console.log('[Setup] Creating database tables...');
+
+      // Example: Create tables using raw SQL
+      const tableName = getTableName('demo_table');
+      await client.execute(`
+        CREATE TABLE IF NOT EXISTS ${tableName} (
+          id TEXT PRIMARY KEY,
+          name TEXT,
+          created_at TEXT DEFAULT CURRENT_TIMESTAMP
+        )
+      `);
+
+      console.log('[Setup] Database tables created successfully');
+    });
+  }, [client, getTableName]);
 
   // React to context changes
   useEffect(() => {

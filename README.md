@@ -75,5 +75,5 @@ haex-demo-react/
 
 ## Learn More
 
-- [HaexHub SDK Documentation](https://github.com/haexhub/sdk)
+- [HaexHub SDK Documentation](https://github.com/haex/sdk)
 - [React Documentation](https://react.dev)
